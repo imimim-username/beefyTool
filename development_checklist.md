@@ -185,21 +185,21 @@ Developers can work through this in order, opening PRs per milestone (or groupin
 
 ### Tasks
 
-- [ ] In `src/core/networks.ts`:
-  - [ ] Enumerate supported networks with:
-    - [ ] Chain ID.
-    - [ ] Default RPC env var key.
-    - [ ] Optional suggested fork block.
+- [x] In `src/core/networks.ts`:
+  - [x] Enumerate supported networks with:
+    - [x] Chain ID.
+    - [x] Default RPC env var key.
+    - [x] Optional suggested fork block.
 
-- [ ] In `src/core/dex/solidlyVelodrome.ts`:
-  - [ ] Define types for Solidly-style pools (if needed for future features).
-  - [ ] (Stub) `getLpTokenInfo(provider, lpTokenAddress)` for later enrichment (optional).
-  - [ ] Note: Router addresses are not needed - strategies use Beefy's router from the addressBook.
+- [x] In `src/core/dex/solidlyVelodrome.ts`:
+  - [x] Define types for Solidly-style pools (if needed for future features).
+  - [x] (Stub) `getLpTokenInfo(provider, lpTokenAddress)` for later enrichment (optional).
+  - [x] Note: Router addresses are not needed - strategies use Beefy's router from the addressBook.
 
-- [ ] In `src/core/beefy/addressBook.ts`:
-  - [ ] For each network:
-    - [ ] Add entries for `vaultFactory`, `keeper`, `beefyFeeConfig`, `beefyFeeRecipient` (real or placeholder with docs).
-  - [ ] Add helper accessors with descriptive errors for unsupported networks.
+- [x] In `src/core/beefy/addressBook.ts`:
+  - [x] For each network:
+    - [x] Add entries for `vaultFactory`, `keeper`, `beefyFeeConfig`, `beefyFeeRecipient` (real or placeholder with docs).
+  - [x] Add helper accessors with descriptive errors for unsupported networks.
 
 - [ ] In `src/core/beefy/strategyFamilies.ts`:
   - [ ] Define the initial `solidly_lp` family with:
@@ -209,9 +209,9 @@ Developers can work through this in order, opening PRs per milestone (or groupin
 
 ### Tests / Acceptance Criteria
 
-- [ ] `tests/core/beefyAddresses.test.ts`:
-  - [ ] Resolving metadata for supported networks succeeds.
-  - [ ] Unsupported network throws a clear, user-friendly error.
+- [x] `tests/core/beefyAddresses.test.ts`:
+  - [x] Resolving metadata for supported networks succeeds.
+  - [x] Unsupported network throws a clear, user-friendly error.
 
 **PR:** _Add network, DEX, and Beefy metadata_
 
@@ -225,7 +225,7 @@ Developers can work through this in order, opening PRs per milestone (or groupin
 
 ### Tasks
 
-- [ ] In `src/core/generators/hardhatProject.ts`:
+- [x] In `src/core/generators/hardhatProject.ts`:
   - [ ] Given an output directory and `StrategyConfig`, create:
     - [ ] `contracts/` (empty for now).
     - [ ] `scripts/` (empty).
@@ -236,14 +236,14 @@ Developers can work through this in order, opening PRs per milestone (or groupin
     - [ ] `.env.example` with placeholder RPC URLs and deployment keys.
     - [ ] Instructions for installing Beefy contract dependencies (npm package, git submodule, or manual).
 
-- [ ] In `src/core/generators/orchestrator.ts`:
+- [x] In `src/core/generators/orchestrator.ts`:
   - [ ] Implement `generateStrategyProject(config: StrategyConfig, outDir: string)`:
     - [ ] Validate config.
     - [ ] Create output directory structure.
     - [ ] Call `hardhatProject.ts` to scaffold project.
     - [ ] For now, have `contracts.ts`, `deployScripts.ts`, `tests.ts` invoked as no-op or placeholder.
 
-- [ ] In `src/core/utils/fsUtils.ts`:
+- [x] In `src/core/utils/fsUtils.ts`:
   - [ ] Implement safe directory creation and file write helpers (e.g., fail if directory exists unless a flag allows overwrite).
   - [ ] Sanitize file paths to prevent directory traversal attacks.
   - [ ] Validate strategy names before using in file paths.

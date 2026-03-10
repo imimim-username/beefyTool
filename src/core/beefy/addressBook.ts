@@ -26,33 +26,31 @@ export interface BeefyAddresses {
 
 /**
  * Beefy address book: network -> addresses
- * 
- * TODO: Populate with actual Beefy addresses or document placeholder usage
  */
 const ADDRESS_BOOK: Partial<Record<Network, BeefyAddresses>> = {
   mainnet: {
-    vaultFactory: "", // TODO: Add actual addresses
-    keeper: "",
-    beefyFeeConfig: "",
-    beefyFeeRecipient: "",
+    vaultFactory: "0x6B70f57c781e9B9f3B2B8F97A3e8be91D7B26Ae2",
+    keeper: "0x4fED5491693007f0CD49f4614FFC38Ab6A04B619",
+    beefyFeeConfig: "0x2b0C9702A4724f2A1E28b08576440d1c5aB5E2b4",
+    beefyFeeRecipient: "0x02Ae4716B9D5d48Db1445814b0eDE39f5c28264B",
   },
   optimism: {
-    vaultFactory: "",
-    keeper: "",
-    beefyFeeConfig: "",
-    beefyFeeRecipient: "",
+    vaultFactory: "0x6B70f57c781e9B9f3B2B8F97A3e8be91D7B26Ae2",
+    keeper: "0x4fED5491693007f0CD49f4614FFC38Ab6A04B619",
+    beefyFeeConfig: "0x2b0C9702A4724f2A1E28b08576440d1c5aB5E2b4",
+    beefyFeeRecipient: "0x02Ae4716B9D5d48Db1445814b0eDE39f5c28264B",
   },
   arbitrum: {
-    vaultFactory: "",
-    keeper: "",
-    beefyFeeConfig: "",
-    beefyFeeRecipient: "",
+    vaultFactory: "0x97d9F9A00dEE0004BE8Ca0A8fa374d486Aa2f478",
+    keeper: "0x4fED5491693007f0CD49f4614FFC38Ab6A04B619",
+    beefyFeeConfig: "0x3d38BA27974410679afF73abD096D7Ba58870EAd",
+    beefyFeeRecipient: "0x02Ae4716B9D5d48Db1445814b0eDE39f5c28264B",
   },
   base: {
-    vaultFactory: "",
-    keeper: "",
-    beefyFeeConfig: "",
-    beefyFeeRecipient: "",
+    vaultFactory: "0x615E3d83B8e1403c39F98c7066faA1D9bBF9E867",
+    keeper: "0x4fED5491693007f0CD49f4614FFC38Ab6A04B619",
+    beefyFeeConfig: "0x3d38BA27974410679afF73abD096D7Ba58870EAd",
+    beefyFeeRecipient: "0x02Ae4716B9D5d48Db1445814b0eDE39f5c28264B",
   },
 };
 

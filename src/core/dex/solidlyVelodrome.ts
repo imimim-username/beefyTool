@@ -26,15 +26,15 @@ const DEX_ADDRESSES: Record<Network, Partial<Record<Dex, DexAddresses>>> = {
   mainnet: {},
   optimism: {
     velodrome: {
-      router: "", // TODO: Add actual addresses
-      factory: "",
+      router: "0xa062aE8A9c5e11aaA026fc2670B0D65cCc8B2858",
+      factory: "0x25CbdDb98b35ab1FF77413456B31EC81A6B6B746",
     },
   },
   arbitrum: {},
   base: {
     aerodrome: {
-      router: "", // TODO: Add actual addresses
-      factory: "",
+      router: "0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43",
+      factory: "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
     },
   },
 };

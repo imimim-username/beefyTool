@@ -8,25 +8,39 @@
  * - Directory traversal prevention
  */
 
+import { mkdir, writeFile as fsWriteFile } from "node:fs/promises";
+import { resolve, normalize, join, basename } from "node:path";
 import { FileSystemError } from "./errors.js";
 
 /**
  * Creates a directory safely.
  * 
  * @param dirPath - Directory path to create
- * @param allowOverwrite - Whether to allow overwriting existing directories
+ * @param allowOverwrite - Whether to allow creating if directory exists (default: true, uses recursive)
  * @throws FileSystemError if directory creation fails
  */
 export async function createDirectory(
   dirPath: string,
-  allowOverwrite: boolean = false
+  allowOverwrite: boolean = true
 ): Promise<void> {
-  // TODO: Implement directory creation
-  throw new Error("Not implemented");
+  try {
+    await mkdir(dirPath, { recursive: allowOverwrite });
+  } catch (error: any) {
+    if (error.code === "EEXIST" && !allowOverwrite) {
+      throw new FileSystemError(
+        `Directory already exists: ${dirPath}`,
+        dirPath
+      );
+    }
+    throw new FileSystemError(
+      `Failed to create directory ${dirPath}: ${error.message}`,
+      dirPath
+    );
+  }
 }
 
 /**
- * Writes a file safely.
+ * Writes a file safely. Creates parent directories as needed.
  * 
  * @param filePath - File path to write
  * @param content - File content
@@ -36,35 +50,87 @@ export async function writeFile(
   filePath: string,
   content: string
 ): Promise<void> {
-  // TODO: Implement file writing
-  throw new Error("Not implemented");
+  try {
+    // Ensure parent directory exists
+    const parent = resolve(filePath, "..");
+    await mkdir(parent, { recursive: true });
+    await fsWriteFile(filePath, content, "utf-8");
+  } catch (error: any) {
+    throw new FileSystemError(
+      `Failed to write file ${filePath}: ${error.message}`,
+      filePath
+    );
+  }
 }
 
 /**
  * Sanitizes a file path to prevent directory traversal attacks.
+ * Resolves relative components and ensures the result stays within a base path.
  * 
- * @param path - Path to sanitize
- * @returns Sanitized path
+ * @param unsafePath - Path to sanitize (should be relative)
+ * @param basePath - Base path to resolve against (prevents traversal outside)
+ * @returns Sanitized absolute path
+ * @throws FileSystemError if path escapes the base directory
  */
-export function sanitizePath(path: string): string {
-  // TODO: Implement path sanitization
-  // - Remove .. components
-  // - Remove leading slashes
-  // - Normalize path separators
-  return path;
+export function sanitizePath(unsafePath: string, basePath?: string): string {
+  // Normalize to remove .., ., double slashes, etc.
+  const normalized = normalize(unsafePath);
+  
+  // Remove leading slashes to make it relative
+  const relative = normalized.replace(/^[/\\]+/, "");
+  
+  if (!basePath) {
+    return relative;
+  }
+  
+  const base = resolve(basePath);
+  const full = resolve(base, relative);
+  
+  // Ensure the resolved path stays within the base directory
+  if (!full.startsWith(base + "/") && full !== base) {
+    throw new FileSystemError(
+      `Path traversal detected: ${unsafePath} escapes ${basePath}`,
+      unsafePath
+    );
+  }
+  
+  return full;
 }
 
 /**
  * Validates that a strategy name is safe for use in file paths.
  * 
  * @param name - Strategy name to validate
- * @returns Normalized, safe name for filesystem use
- * @throws FileSystemError if name is invalid
+ * @returns Normalized, safe name for filesystem use (PascalCase, alphanumeric + underscore)
+ * @throws FileSystemError if name is invalid or empty
  */
 export function validateStrategyName(name: string): string {
-  // TODO: Implement name validation and normalization
-  // - Check for path traversal
-  // - Check for invalid characters
-  // - Normalize to filesystem-safe format
-  return name;
+  if (!name || name.trim().length === 0) {
+    throw new FileSystemError("Strategy name cannot be empty", name);
+  }
+  
+  // Check for path traversal attempts
+  if (name.includes("..") || name.includes("/") || name.includes("\\")) {
+    throw new FileSystemError(
+      `Strategy name contains invalid characters: ${name}`,
+      name
+    );
+  }
+  
+  // Normalize: capitalize words, remove special chars except underscores
+  const normalized = name
+    .trim()
+    .split(/[\s_-]+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join("")
+    .replace(/[^a-zA-Z0-9_]/g, "");
+  
+  if (normalized.length === 0) {
+    throw new FileSystemError(
+      `Strategy name produces empty normalized form: ${name}`,
+      name
+    );
+  }
+  
+  return normalized;
 }

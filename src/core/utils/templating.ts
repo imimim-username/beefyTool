@@ -8,7 +8,7 @@ import ejs from "ejs";
 import { TemplateError } from "./errors.js";
 
 /**
- * Renders an EJS template with the provided context.
+ * Renders an EJS template file with the provided context.
  * 
  * @param templatePath - Path to the EJS template file
  * @param context - Template context (variables to interpolate)
@@ -20,21 +20,18 @@ export async function renderTemplate(
   context: Record<string, any>
 ): Promise<string> {
   try {
-    // TODO: Implement template rendering
-    // - Read template file
-    // - Render with EJS
-    // - Return rendered string
-    throw new Error("Not implemented");
-  } catch (error) {
+    const rendered = await ejs.renderFile(templatePath, context, { async: false });
+    return rendered;
+  } catch (error: any) {
     throw new TemplateError(
-      `Failed to render template ${templatePath}: ${error}`,
+      `Failed to render template ${templatePath}: ${error.message}`,
       templatePath
     );
   }
 }
 
 /**
- * Renders a template string directly (for inline templates).
+ * Renders an EJS template string directly (for inline templates).
  * 
  * @param templateString - EJS template string
  * @param context - Template context
@@ -47,9 +44,9 @@ export function renderTemplateString(
 ): string {
   try {
     return ejs.render(templateString, context);
-  } catch (error) {
+  } catch (error: any) {
     throw new TemplateError(
-      `Failed to render template string: ${error}`,
+      `Failed to render template string: ${error.message}`,
       "<inline>"
     );
   }
