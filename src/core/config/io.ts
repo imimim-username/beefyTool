@@ -157,3 +157,4 @@ export function validateAndMigrateConfig(config: any): StrategyConfig {
   
   return migratedConfig;
 }
+
