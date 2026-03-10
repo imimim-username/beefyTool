@@ -25,3 +25,4 @@ export async function confirm(message: string): Promise<boolean> {
   // TODO: Implement CLI confirmation prompts
   throw new Error("Not implemented");
 }
+

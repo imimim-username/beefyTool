@@ -33,3 +33,4 @@ export async function generateHardhatProject(
   
   throw new Error("Not implemented");
 }
+

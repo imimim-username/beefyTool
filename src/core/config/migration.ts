@@ -114,3 +114,4 @@ export function migrateConfig(
 export function getRegisteredMigrations(): string[] {
   return Array.from(migrationRegistry.keys());
 }
+

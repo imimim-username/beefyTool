@@ -106,3 +106,4 @@ export interface StrategyConfig {
   /** Complexity level */
   complexity: Complexity;
 }
+
