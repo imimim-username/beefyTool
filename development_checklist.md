@@ -225,7 +225,7 @@ Developers can work through this in order, opening PRs per milestone (or groupin
 
 ### Tasks
 
-- [ ] In `src/core/generators/hardhatProject.ts`:
+- [x] In `src/core/generators/hardhatProject.ts`:
   - [ ] Given an output directory and `StrategyConfig`, create:
     - [ ] `contracts/` (empty for now).
     - [ ] `scripts/` (empty).
@@ -236,14 +236,14 @@ Developers can work through this in order, opening PRs per milestone (or groupin
     - [ ] `.env.example` with placeholder RPC URLs and deployment keys.
     - [ ] Instructions for installing Beefy contract dependencies (npm package, git submodule, or manual).
 
-- [ ] In `src/core/generators/orchestrator.ts`:
+- [x] In `src/core/generators/orchestrator.ts`:
   - [ ] Implement `generateStrategyProject(config: StrategyConfig, outDir: string)`:
     - [ ] Validate config.
     - [ ] Create output directory structure.
     - [ ] Call `hardhatProject.ts` to scaffold project.
     - [ ] For now, have `contracts.ts`, `deployScripts.ts`, `tests.ts` invoked as no-op or placeholder.
 
-- [ ] In `src/core/utils/fsUtils.ts`:
+- [x] In `src/core/utils/fsUtils.ts`:
   - [ ] Implement safe directory creation and file write helpers (e.g., fail if directory exists unless a flag allows overwrite).
   - [ ] Sanitize file paths to prevent directory traversal attacks.
   - [ ] Validate strategy names before using in file paths.
