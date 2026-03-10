@@ -67,3 +67,4 @@ export function getNetworkMetadata(network: Network): NetworkMetadata {
 export function isSupportedNetwork(network: string): network is Network {
   return network in NETWORK_METADATA;
 }
+

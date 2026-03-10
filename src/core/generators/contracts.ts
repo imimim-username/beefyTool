@@ -25,3 +25,4 @@ export async function generateContracts(
   
   throw new Error("Not implemented");
 }
+
